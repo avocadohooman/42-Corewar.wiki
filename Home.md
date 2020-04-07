@@ -1,5 +1,5 @@
 # Corewar Cookbook (English)
-**Note by the author:**<br>
+**Note from the author:**<br>
 This cookbook was translated to English and I do not take credit for the content and work done by the original author [VBrazhnik](https://github.com/VBrazhnik). You can find the original cookbook here:
 [Corewar Cookbook](https://github.com/VBrazhnik/Corewar/wiki#1-%D0%92%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5)
 
