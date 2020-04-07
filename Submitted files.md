@@ -14,36 +14,36 @@ The question "How can such an approach be called optimal?" remains open.
 
 After all, this makes the following situations possible, which, although they are not errors in the usual sense, still violate the declared workflow:
 
-`` ``
+````
 $ ./asm batman.cor
 Writing output program to batman.cor
-`` ``
+````
 
-`` ``
+````
 $ ./asm batman
 Writing output program to .cor
-`` ``
+````
 
-`` ``
+````
 $ ./asm dc.heroes / batman
 Writing output program to dc.cor
-`` ``
+````
 
 Also, the provided program does not limit the number of champions accepted for processing.
 
 Therefore, at one time, you can specify a lot of files with a variety of extensions as arguments. True, only the last of them will be processed:
 
-`` ``
+````
 $ ./asm ant-man.s iron_man.s batman.s
 Writing output program to batman.cor
-`` ``
+````
 
 Asm ignores all other arguments:
 
-`` ``
+````
 $ ./asm --undefined-flag incorrect_file.s batman.s
 Writing output program to batman.cor
-`` ``
+````
 
 ### How to live with it?
 
