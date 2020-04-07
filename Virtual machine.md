@@ -4,9 +4,9 @@ After receiving the Champions bytecode files, the virtual machine’s operating 
 
 When starting the `corewar` program, we specify the` .cor` champions files that will take part in the battle as arguments:
 
-`` ``
+````
 $ ./corewar batman.cor ant-man.cor iron_man.cor
-`` ``
+````
 
 By the way, this does not have to be three different files with three different champions. We could start the virtual machine by specifying the same file in the parameters three times. For example, `batman.cor`.
 
@@ -31,9 +31,9 @@ This flag assigns an identification number to the specified champion player. And
 
 That is, if you run this command ...:
 
-`` ``
+````
 $ ./corewar batman.cor -n 1 ant-man.cor iron_man.cor
-`` ``
+````
 
 ... Ant-Man becomes `Player 1`, Batman -` Player 2`, and Iron Man - `Player 3`.
 
@@ -47,11 +47,11 @@ The virtual machine reads the received champions bytecode files and checks for t
 
 By the way, if the translator program did not attach importance to the maximum size of the executable code, then for the virtual machine this parameter has a value and cannot exceed 682 bytes:
 
-`` ``
+````
 # define MEM_SIZE (4 * 1024)
 // ...
 # define CHAMP_MAX_SIZE (MEM_SIZE / 6)
-`` ``
+````
 
 The virtual machine does not have a minimum limit on the size of executable code, so it may be completely absent.
 
@@ -73,9 +73,9 @@ To understand where the executable code of a particular player will be located, 
 
 The result will be equal to the amount of memory in bytes, at the beginning of each of which will be located the executable code of the corresponding champion:
 
-`` ``
+````
 4096/3 = 1365
-`` ``
+````
 
 That is, the code of the first player will be located starting from the zero memory cell and beyond. The code of the second is from the 1365th cell. And the third - from the 2730th.
 
@@ -146,7 +146,7 @@ All carriages form a list. And it is precisely in the order in this list that th
 
 Adding new items to the list is done by pasting to the beginning. Therefore, before the start of the battle, the top will be a carriage, which is on the code of the last player (the player with the highest identification number):
 
-`` ``
+````
 Cursor 3 (Player 3)
         |
         V
@@ -154,7 +154,7 @@ Cursor 2 (Player 2)
         |
         V
 Cursor 1 (Player 1)
-`` ``
+````
 
 On this, all the preparatory work can be considered completed.
 
@@ -162,12 +162,12 @@ On this, all the preparatory work can be considered completed.
 
 Before the battle of the received champion players must be announced:
 
-`` ``
+````
 Introducing contestants ...
 * Player 1, weighing 22 bytes, "Batman" ("This city needs me")!
 * Player 2, weighing 12 bytes, "Ant-Man" ("So small")!
 * Player 3, weighing 28 bytes, "Iron Man" ("Jarvis, check all systems!")!
-`` ``
+````
 
 #Battle
 
@@ -210,7 +210,7 @@ The value of `MAX_CHECKS` in the example file` op.h` is equal to `10`.
 To better understand when a check occurs and what it changes, consider an example:
 
 Loops | Number of operations `live` |` cycles_to_die` | Current number of checks
-: -----: |: -----: |: -----: |: ----:
+:-----:|:-----:|:-----:|:----:
 1536 | 5 | 1536 | 1
 3072 | 193 | 1536 -> 1486 | 2
 4558 | 537 | 1486 -> 1436 | 1
@@ -226,7 +226,7 @@ Loops | Number of operations `live` |` cycles_to_die` | Current number of checks
 It will also be useful to consider another possible scenario for the development of the battle. Only in this case we are only interested in the latest battle cycles:
 
 Loops | Number of operations `live` |` cycles_to_die` | Current number of checks
-: -----: |: -----: |: -----: |: ----:
+:-----:|:-----:|:-----:|:----:
 ... | ... | ... | ...
 24244 | 41437 | 136 -> 86 | 1
 24330 | 25843 | 86 -> 36 | 1
@@ -296,13 +296,13 @@ You need to skip the operation code, the type code of the arguments, as well as 
 Let's say our operation code is `0x04`:
 
 Transaction Code | Transaction Name | Argument # 1 | Argument # 2 | Argument # 3
-: -----: |: -----: |: -----: |: -----: |: -----:
+:-----:|:-----:|:-----:|:-----:|:-----:	
 4 | `add` |` T_REG` | `T_REG` |` T_REG`
 
 But the value of the byte containing the argument types is `0xb6`:
 
 Argument # 1 | Argument # 2 | Argument # 3 | -
-: -----: |: -----: |: -----: |: -----:
+:-----:|:-----:|:-----:|:-----:
 `10` |` 11` | `01` |` 10`
 `T_DIR` |` T_IND` | `T_REG` |` T_DIR`
 
