@@ -1,0 +1,1 @@
+1. [Introduction](https://github.com/avocadohooman/42-Corewar/wiki/Introduction) 
