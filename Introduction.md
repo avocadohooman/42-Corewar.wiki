@@ -30,7 +30,7 @@ The code of each champion has the following structure:
 
 It may look, for example, like this:
 
-`` ``
+````
 .name "Batman"
 .comment "This city needs me"
 
@@ -40,7 +40,7 @@ live:
         live% 0
         ld% 0, r2
         zjmp%: loop
-`` ``
+````
 
 In this project, we have no goal to create the most powerful and invincible champion. This is a task for a completely different project called ** “Corewar Championship” **.
 
