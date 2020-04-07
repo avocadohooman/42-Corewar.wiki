@@ -8,14 +8,14 @@ This process consists in parsing the champion’s code into separate components,
 
 For example, the following line after the lexical analysis turned into ...:
 
-`` ``
+````
 loop: sti r1,%: live,% 1
-`` ``
+````
 
 ... token list:
 
 Number | Content | Type
-: -----: |: -----: |: -----:
+:-----:|:-----:|:-----:
 1 | `loop:` | `LABEL`
 2 | `sti` |` INSTRUCTION`
 3 | `r1` |` REGISTER`
@@ -34,10 +34,10 @@ It is thanks to these reports and the "method of scientific enumeration" that yo
 
 Commands for setting the name and comment can be interchanged:
 
-`` ``
+````
 .comment "This city needs me"
 .name "Batman"
-`` ``
+````
 
 ## Line
 
@@ -45,28 +45,28 @@ A `STRING` type token includes everything from the opening to the closing quotat
 
 Therefore, the example below is absolutely correct:
 
-`` ``
+````
 .name "one
 #two
 three "
-`` ``
+````
 
 ## Optional spaces and tabs
 
 In cases where the translator can unambiguously separate the components from each other, whitespace between them can be omitted:
 
-`` ``
+````
 live% 42
-`` ``
+````
 
-`` ``
+````
 loop: sti r1,%: live,% 1
-`` ``
+````
 
-`` ``
+````
 .name "Batman"
 .comment "This city needs me"
-`` ``
+````
 
 But there are cases when you cannot do without at least one space or tab.
 
@@ -76,9 +76,9 @@ Operation arguments may contain minus signs, but using the plus sign will cause 
 
 But leading zeros may be present:
 
-`` ``
+````
 live% 0000042
-`` ``
+````
 
 ## Registers
 
@@ -86,17 +86,17 @@ For the provided `asm` program, the register is a string consisting of the chara
 
 Therefore, all of the following examples will be successfully translated into bytecode:
 
-`` ``
+````
 r2
-`` ``
+````
 
-`` ``
+````
 r01
-`` ``
+````
 
-`` ``
+````
 r99
-`` ``
+````
 
 Particular attention should be paid to the last of them.
 
@@ -128,11 +128,11 @@ With a virtual machine, everything is a little different. It has a limit on the 
 
 In the generated `op.h` file, this constant is initialized with the following lines:
 
-`` ``
+````
 # define MEM_SIZE (4 * 1024)
 // ...
 # define CHAMP_MAX_SIZE (MEM_SIZE / 6)
-`` ``
+````
 
 That is, in this case, the size of the champion’s executable code should not exceed 682 bytes.
 
@@ -146,13 +146,13 @@ If, apart from setting the name and comment of the champion, nothing else is wri
 
 But if you add only one mark to the end, you can get the desired file as a result without executable code:
 
-`` ``
+````
 .comment "This city needs me"
 .name "Batman"
 
 loop:
 # End of file
-`` ``
+````
 
 Perhaps the creators of the original `asm` wanted to ban the broadcast of the champion without executable code in this way. So that at least one operation in the file is still present.
 
