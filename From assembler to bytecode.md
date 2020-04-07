@@ -4,7 +4,7 @@ To understand what rules the process of translating assembly code into bytecode 
 
 To do this, we broadcast this champion using the `asm` program provided by the task:
 
-`` ``
+````
 .name "Batman"
 .comment "This city needs me"
 
@@ -14,7 +14,7 @@ live:
         live% 0
         ld% 0, r2
         zjmp%: loop
-`` ``
+````
 
 The resulting file will have the following structure:
 
@@ -43,7 +43,7 @@ Because according to the translation rules, if the length of a string with a nam
 In general, each character of the name is converted into an ASCII code of 1 byte size, written in hexadecimal notation:
 
 The symbol | `B` |` a` | `t` |` m` | `a` |` n`
-: -----: |: -----: |: -----: |: -----: |: -----: |: -----: |: - ----:
+:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:
 ** ASCII code ** | `0x42` |` 0x61` | `0x74` |` 0x6d` | `0x61` |` 0x6e`
 
 And instead of the missing characters, we write zero bytes.
@@ -85,7 +85,7 @@ In order to understand how operation coding works, we need two tables.
 First of all, we need an updated table of operations with the columns "Argument Type Code" and "Size of T_DIR".
 
 Code | Name | Argument # 1 | Argument # 2 | Argument # 3 | Argument Type Code | Size `T_DIR`
-: -----: |: -----: |: -----: |: -----: |: -----: |: -----: |: - ----: |
+:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|
 0x01 | `live` |` T_DIR` | - | - | No | 4
 0x02 | `ld` |` T_DIR` / `T_IND` |` T_REG` | - | Yes | 4
 0x03 | `st` |` T_REG` | `T_REG` /` T_IND` | - | There is | 4
@@ -116,7 +116,7 @@ Code | Name | Argument # 1 | Argument # 2 | Argument # 3 | Argument Type Code | 
 The second table we need contains information about the codes of argument types and their sizes.
 
 Type | Sign | Code | Size
-: -----: |: -----: |: -----: |: -----:
+:-----:|:-----:|:-----:|:-----:
 `T_REG` |` r` | `01` | 1 byte
 `T_DIR` |`% `|` 10` | Size `T_DIR`
 `T_IND` | - |` 11` | 2 bytes
@@ -133,11 +133,11 @@ Type | Sign | Code | Size
 >
 > As you can see in the operation table, the size of arguments of type `T_DIR` is not fixed and depends on the operation. But in the file `op.h` there is a preprocessor constant, which says that the size of` T_DIR` is equal to the size of the register - 4 bytes:
 >
-> `` ``
+> ````
 > # define IND_SIZE 2
 > # define REG_SIZE 4
 > # define DIR_SIZE REG_SIZE
-> `` ``
+> ````
 >
 > In connection with this, the question arises, “Where is the logic here?”.
 >
@@ -171,28 +171,28 @@ Each operation presented in bytecode has the following structure:
 
 Let's look at how we code executable code instructions:
 
-`` ``
+````
 loop:
         sti r1,%: live,% 1
 live:
         live% 0
         ld% 0, r2
         zjmp%: loop
-`` ``
+````
 
 ### Instruction # 1
 
 The first instruction to broadcast is:
 
-`` ``
+````
 loop:
         sti r1,%: live,% 1
-`` ``
+````
 
 First, set the dimensions of each component.
 
 Operation Code | Argument Type Code | Argument # 1 | Argument # 2 | Argument # 3
-: -----: |: -----: |: -----: |: -----: |: -----:
+:-----:|:-----:|:-----:|:-----:|:-----:
 1 byte | 1 byte | 1 byte | 2 bytes | 2 bytes
 
 Now let's look at how we learn the bytecode of each part of the instruction.
@@ -208,7 +208,7 @@ In order to generate this code, you need to represent 1 byte ** in the binary sy
 Codes for each type are listed in the argument table.
 
 Argument # 1 | Argument # 2 | Argument # 3 | - | Result Code
-: -----: |: -----: |: -----: |: -----: |: -----:
+:-----:|:-----:|:-----:|:-----:|:-----:
 `T_REG` |` T_DIR` | `T_DIR` | - | -
 `01` |` 10` | `10` |` 00` | `0x68`
 
@@ -234,15 +234,15 @@ The final bytecode of the instruction is `0b 68 01 0007 0001`.
 
 For the following instructions, everything is similar:
 
-`` ``
+````
 live:
         live% 0
-`` ``
+````
 
 The only significant change is that the argument type code is not needed for this operation:
 
 Operation Code | Argument # 1
-: -----: |: -----:
+:-----:|:-----:
 1 byte | 4 bytes
 
 The final bytecode for the second instruction is `01 00000000`.
@@ -251,21 +251,21 @@ The final bytecode for the second instruction is `01 00000000`.
 
 The third instruction:
 
-`` ``
+````
         ld% 0, r2
-`` ``
+````
 
 Operation Code | Argument Type Code | Argument # 1 | Argument # 2
-: -----: |: -----: |: -----: |: -----:
+:-----:|:-----:|:-----:|:-----:
 1 byte | 1 byte | 4 bytes | 1 byte
 
 There are also no surprises here - `02 90 00000000 02`.
 
 ### Instruction # 4
 
-`` ``
+````
         zjmp%: loop
-`` ``
+````
 
 The operation code `zjmp` is` 0x09`.
 
@@ -279,9 +279,9 @@ The label `loop` points to 19 bytes back. But how do we represent the number `-1
 
 To do this, write the number `19` ** in the binary system ** in direct code:
 
-`` ``
+````
 0000 0000 0001 0011
-`` ``
+````
 
 From the number `19` written in the direct code, we can get the number` -19` in the additional code.
 
@@ -293,15 +293,15 @@ In order to get an additional code for the number `-19`, we must follow these st
 
 That is, change the unit to zero, and vice versa:
 
-`` ``
+````
 1111 1111 1110 1100
-`` ``
+````
 
 2. Add unit to number
 
-`` ``
+````
 1111 1111 1110 1101
-`` ``
+````
 
 Done. So we got the number `-19` in the additional code.
 
@@ -313,7 +313,7 @@ The final bytecode for instruction # 5 is `09 ffed`.
 
 The entire executable code of the champion in question will look like this:
 
-`` ``
+````
 0b68 0100 0700 0101 0000 0000 0290 0000
 0000 0209 ffed
-`` ``
+````
