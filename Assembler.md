@@ -20,16 +20,16 @@ A comment can be located anywhere in the file.
 
 Example # 1:
 
-`` ``
+````
 # UNIT Factory
 # is a programming school
-`` ``
+````
 
 Example # 2:
 
-`` ``
+````
 ld% 0, r2 # And it is located in UNIT City
-`` ``
+````
 
 ## Alternative comment
 
@@ -44,9 +44,9 @@ This alternative view differs from the standard and described in subject only in
 
 An example of using a comment of this type:
 
-`` ``
+````
 sti r1,%: live,% 1; UNIT City is placed in Kyiv, Ukraine
-`` ``
+````
 
 ### How to live with it?
 
@@ -54,9 +54,9 @@ This type of comment is not described in subject, but is supported by the origin
 
 But still add his support to our project. To do this, the following line will be added to the `op.h` header file:
 
-`` ``
+````
 # define ALT_COMMENT_CHAR ';'
-`` ``
+````
 
 > This will be the second (the first-reduction to Norm'e) and the last change that we will make to the file `op.h`.
 
@@ -66,23 +66,23 @@ In the file with the code of the champion his name must be defined. To do this, 
 
 That is, after the `.name` command, a line with the name of our champion should follow:
 
-`` ``
+````
 .name "Batman"
-`` ``
+````
 
 The line length must not exceed the number specified in the constant `PROG_NAME_LENGTH`. In the provided file, it is equal to `128`.
 
 By the way, an empty string can also be used as a champion name:
 
-`` ``
+````
 .name ""
-`` ``
+````
 
 But the complete absence of a line is already an error:
 
-`` ``
+````
 .name
-`` ``
+````
 
 ## Champion Comment
 
@@ -124,7 +124,7 @@ And the label itself must be followed by the symbol defined in the constant `LAB
 
 A label indicates an operation that immediately follows. It is for one operation, and not for their unit.
 
-`` ``
+````
 .name "Batman"
 .comment "This city needs me"
 
@@ -134,7 +134,7 @@ live:
         live% 0 # <- The label live indicates this operation.
         ld% 0, r2 # <- And no label indicates this operation
         zjmp%: loop
-`` ``
+````
 
 The task of labels is to simplify our life, or rather the process of writing code.
 
@@ -150,19 +150,19 @@ As we learn later, the operation code `live` takes 1 byte, and its only argument
 
 It turns out we need to go back 5 bytes back:
 
-`` ``
+````
 live% 1
 zjmp% -5
-`` ``
+````
 
 Not so difficult, but still, such calculations take time. And it would be much simpler just to write "switch to the operation of` live` ". For this, there are labels.
 
 We simply create a label for the `live` operation we need and pass it to the` zjmp` operation:
 
-`` ``
+````
 loop: live% 1
          zjmp%: loop
-`` ``
+````
 
 From the point of view of translating assembler code to bytecode, both examples are absolutely identical. During operation, the `asm` program will calculate how many bytes ago the` loop` label indicates and replace it with the number `-5`.
 
@@ -172,21 +172,21 @@ So, for the final result it does not matter at all what was used. It's just that
 
 There are several approaches to writing a label:
 
-`` ``
+````
 marker:
         live% 0
-`` ``
+````
 
-`` ``
+````
 marker:
 
 
         live% 0
-`` ``
+````
 
-`` ``
+````
 marker: live% 0
-`` ``
+````
 
 All the above examples for the translator program mean the same thing.
 
@@ -196,12 +196,12 @@ Therefore, you can choose any of the options presented.
 
 This form of recording is also possible:
 
-`` ``
+````
 marker:
 
 label:
         live% 0
-`` ``
+````
 
 This means that both the marker and the label indicate the same operation.
 
@@ -209,10 +209,10 @@ This means that both the marker and the label indicate the same operation.
 
 Or a situation may arise when the label does not have an operation to which it could indicate:
 
-`` ``
+````
 marker:
 # End of file
-`` ``
+````
 
 In this case, the label indicates the place immediately after the champion’s executable code.
 
@@ -225,7 +225,7 @@ Assembly language has a specific set of 16 operations. Each of which takes from 
 Information about the name of the operation, its code, as well as about the arguments that it takes, is given in the file `op.c` provided by the task.
 
 Transaction Code | Transaction Name | Argument # 1 | Argument # 2 | Argument # 3
-: -----: |: -----: |: -----: |: -----: |: -----:
+:-----:|:-----:|:-----:|:-----:|:-----:	
 1 | `live` |` T_DIR` | - | -
 2 | `ld` |` T_DIR` / `T_IND` |` T_REG` | -
 3 | `st` |` T_REG` | `T_REG` /` T_IND` | -
@@ -275,9 +275,9 @@ That is, the registers available to us are `r1`,` r2`, `r3` ...` r16`.
 >
 > If the operation `live` is performed with the argument` -2`, the virtual machine will consider that this player is alive:
 >
-> `` ``
+> ````
 > live% -2
-> `` ``
+> ````
 
 ### 2. Direct - Direct - `T_DIR`
 
@@ -285,9 +285,9 @@ The direct argument consists of two parts: the character that is specified in th
 
 In the case of a label, then the symbol from the variable `LABEL_CHAR` (`: `) must also be indicated before its name:
 
-`` ``
+````
 sti r1,%: marker,% 1
-`` ``
+````
 
 > ** What is direct and indirect meaning? **
 >
@@ -315,30 +315,30 @@ An argument of this type can be either a number or a label that represents ** an
 
 If a number is used as an argument of type `T_IND`, then no additional characters are needed:
 
-`` ``
+````
 ld 5, r7
-`` ``
+````
 
 If the label is such an argument, then the symbol from the variable `LABEL_CHAR` (`: `) must be indicated before its name:
 
-`` ``
+````
 ld: label, r7
-`` ``
+````
 
 ## Separator
 
 In order to separate one argument from another within one operation, the assembler uses a special delimiter character. It is determined by the preprocessor constant `SEPARATOR_CHAR` and in the example file` op.h` it is the symbol `,`:
 
-`` ``
+````
 ld 21, r7
-`` ``
+````
 
 ## Operations
 
 ### Operation `live`
 
 Transaction Code | Transaction Name | Argument # 1 | Argument # 2 | Argument # 3
-: -----: |: -----: |: -----: |: -----: |: -----:
+:-----:|:-----:|:-----:|:-----:|:-----:
 1 | `live` |` T_DIR` | - | -
 
 **Description**
@@ -386,7 +386,7 @@ The `live` operation has two functions:
 ### Operation `ld`
 
 Transaction Code | Transaction Name | Argument # 1 | Argument # 2 | Argument # 3
-: -----: |: -----: |: -----: |: -----: |: -----:
+:-----:|:-----:|:-----:|:-----:|:-----:
 2 | `ld` |` T_DIR` / `T_IND` |` T_REG` | -
 
 **Description**
@@ -435,10 +435,10 @@ The task of operation `ld`:
 >
 > The size of the argument of type `T_DIR` is defined in the same file:
 >
-> `` ``
+> ````
 > # define REG_SIZE 4
 > # define DIR_SIZE REG_SIZE
-> `` ``
+> ````
 >
 > And it also makes 4 bytes.
 >
@@ -453,7 +453,7 @@ The task of operation `ld`:
 ### Operation `st`
 
 Transaction Code | Transaction Name | Argument # 1 | Argument # 2 | Argument # 3
-: -----: |: -----: |: -----: |: -----: |: -----:
+:-----:|:-----:|:-----:|:-----:|:-----:
 3 | `st` |` T_REG` | `T_REG` /` T_IND` | -
 
 **Description**
@@ -466,9 +466,9 @@ If the second argument matches the type `T_REG`, then the value is written to th
 
 For example, in this case, the value from register number 7 is written to register with number 11:
 
-`` ``
+````
 st r7, r11
-`` ``
+````
 
 * Argument # 2 - `T_IND`
 
@@ -483,7 +483,7 @@ As we recall arguments like `T_IND` this is about relative addresses. Therefore,
 ### operation `add`
 
 Transaction Code | Transaction Name | Argument # 1 | Argument # 2 | Argument # 3
-: -----: |: -----: |: -----: |: -----: |: -----:
+:-----:|:-----:|:-----:|:-----:|:-----:
 4 | `add` |` T_REG` | `T_REG` |` T_REG`
 
 **Description**
@@ -501,7 +501,7 @@ The task of the add operation:
 ### Operation `sub`
 
 Transaction Code | Transaction Name | Argument # 1 | Argument # 2 | Argument # 3
-: -----: |: -----: |: -----: |: -----: |: -----:
+:-----:|:-----:|:-----:|:-----:|:-----:
 5 | `sub` |` T_REG` | `T_REG` |` T_REG`
 
 **Description**
