@@ -6,7 +6,7 @@ Indeed, in the `.cor` file there is no information about comments that are ignor
 
 Therefore, the file that originally looked like this ...:
 
-`` ``
+````
 .name "Batman"
 .comment "This city needs me"
 
@@ -16,11 +16,11 @@ live:
         live% 0
         ld% 0, r2
         zjmp%: loop
-`` ``
+````
 
 ... after "recovery" from the bytecode it will look a little different:
 
-`` ``
+````
 .name "Batman"
 .comment "This city needs me"
 
@@ -28,4 +28,4 @@ sti r1,% 7,% 1
 live% 0
 ld% 0, r2
 zjmp% -19
-`` ``
+````
