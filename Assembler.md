@@ -510,232 +510,232 @@ There is also no ambiguity about the arguments in this operation.
 
 Her tasks:
 
-1. От значения регистра, переданного в качестве первого аргумента, отнять значение регистра, который был передан в качестве второго аргумента.
+1. From the value of the register passed as the first argument, subtract the value of the register that was passed as the second argument.
 
-2. Полученный результат записать в регистр, который был передан в качестве третьего аргумента.
+2. The resulting result is written in the register, which was passed as the third argument.
 
-3. Если записанный результат был равен нулю, то значение `carry` сделать равным `1`. Если результат был не нулевой, то сделать равным `0`.
+3. If the recorded result was equal to zero, then make the value of `carry` equal to` 1`. If the result was not zero, then set it to `0`.
 
-### Операция `and`
+### Operation `and`
 
-Код операции|Имя операции|Аргумент #1|Аргумент #2|Аргумент #3
+Transaction Code | Transaction Name | Argument # 1 | Argument # 2 | Argument # 3
 :-----:|:-----:|:-----:|:-----:|:-----:
-6|`and`|`T_REG` / `T_DIR` / `T_IND`|`T_REG` / `T_DIR` / `T_IND`|`T_REG`
+6 | `and` |` T_REG` / `T_DIR` /` T_IND` | `T_REG` /` T_DIR` / `T_IND` |` T_REG`
 
-**Описание**
+**Description**
 
-`and` выполняет операцию «побитовое И» для значений первых двух аргументов и записывает полученный результат в регистр, переданный в качестве третьего аргумента.
+`and` performs a bitwise AND operation for the values ​​of the first two arguments and writes the result to the register passed as the third argument.
 
-Если записанный результат был равен нулю, то значение `carry` нужно установить равным `1`. Если результат был не нулевой, то — равным `0`.
+If the recorded result was equal to zero, then the value of `carry` must be set equal to` 1`. If the result was not zero, then - equal to `0`.
 
-Поскольку первый и второй аргумент могут быть одного из трех типов, мы рассмотрим как получить значение каждого из них:
+Since the first and second arguments can be one of three types, we will consider how to get the value of each of them:
 
-* Аргумент #1 / Аргумент #2 — `T_REG`
+* Argument # 1 / Argument # 2 - `T_REG`
 
-В данном случае значение берется из регистра, переданного в качестве аргумента.
+In this case, the value is taken from the register passed as an argument.
 
-* Аргумент #1 / Аргумент #2 — `T_DIR`
+* Argument # 1 / Argument # 2 - `T_DIR`
 
-В этом случае используется переданное в качестве аргумента числовое значение.
+In this case, the numerical value passed as an argument is used.
 
-* Аргумент #1 / Аргумент #2 — `T_IND`
+* Argument # 1 / Argument # 2 - `T_IND`
 
-Если тип аргумента `T_IND`, то необходимо установить адрес, с которого будет считано 4 байта.
+If the argument type is `T_IND`, then it is necessary to set the address from which 4 bytes will be read.
 
-Адрес определяется следующим образом — текущая позиция + `<АРГУМЕНТ> % IDX_MOD`.
+The address is defined as follows - current position + `<ARGUMENT>% IDX_MOD`.
 
-Считанное по этому адресу 4-байтовое число и будет требуемым значением.
+The 4-byte number read at this address will be the required value.
 
-### Операция `or`
+### Operation `or`
 
-Код операции|Имя операции|Аргумент #1|Аргумент #2|Аргумент #3
+Transaction Code | Transaction Name | Argument # 1 | Argument # 2 | Argument # 3
 :-----:|:-----:|:-----:|:-----:|:-----:
-7|`or`|`T_REG` / `T_DIR` / `T_IND`|`T_REG` / `T_DIR` / `T_IND`|`T_REG`
+7 | `or` |` T_REG` / `T_DIR` /` T_IND` | `T_REG` /` T_DIR` / `T_IND` |` T_REG`
 
-**Описание**
+**Description**
 
-По своей сути эта операция полностью аналогична операции `and`. Только в данном случае «побитовое И» заменяется на **«побитовое ИЛИ»**.
+At its core, this operation is completely analogous to the `and` operation. Only in this case, "bitwise AND" is replaced by ** "bitwise OR" **.
 
-### Операция `xor`
+### Operation `xor`
 
-Код операции|Имя операции|Аргумент #1|Аргумент #2|Аргумент #3
+Transaction Code | Transaction Name | Argument # 1 | Argument # 2 | Argument # 3
 :-----:|:-----:|:-----:|:-----:|:-----:
-8|`xor`|`T_REG` / `T_DIR` / `T_IND`|`T_REG` / `T_DIR` / `T_IND`|`T_REG`
+8 | `xor` |` T_REG` / `T_DIR` /` T_IND` | `T_REG` /` T_DIR` / `T_IND` |` T_REG`
 
-**Описание**
+**Description**
 
-По своей сути эта операция полностью аналогична операции `and`. Только в данном случае «побитовое И» заменяется на **«побитовое исключающее ИЛИ»**.
+At its core, this operation is completely analogous to the `and` operation. Only in this case, "bitwise AND" is replaced by ** "bitwise exclusive OR" **.
 
-> **Как работает «побитовое исключающее ИЛИ» (XOR) ?**
+> **How does the bitwise exclusive OR (XOR) work?**
 >
-> A|B|A ^ B
-> :-----:|:-----:|:-----:
-> 0|0|0
-> 0|1|1
-> 1|0|1
-> 1|1|0
+> A | B | A ^ B
+>:-----:|:-----:|:-----:
+> 0 | 0 | 0
+> 0 | 1 | 1
+> 1 | 0 | 1
+> 1 | 1 | 0
 
-### Операция `zjmp`
+### Operation `zjmp`
 
-Код операции|Имя операции|Аргумент #1|Аргумент #2|Аргумент #3
+Transaction Code | Transaction Name | Argument # 1 | Argument # 2 | Argument # 3
 :-----:|:-----:|:-----:|:-----:|:-----:
-9|`zjmp`|`T_DIR`|—|—
+9 | `zjmp` |` T_DIR` | - | -
 
-**Описание**
+**Description**
 
-Эта та самая функция, на работу которой влияет значение флага `carry`.
+This is the very function whose operation is affected by the value of the `carry` flag.
 
-Если оно равно `1`, то функция обновляет значение `PC` на адрес — текущая позиция + `<ПЕРВЫЙ_АРГУМЕНТ> % IDX_MOD`.
+If it is equal to `1`, then the function updates the value of` PC` to the address - current position + `<FIRST_ARGMENT>% IDX_MOD`.
 
-То есть `zjmp` устанавливает куда должна переместиться каретка для выполнения следующей операции. Это позволяет нам перепрыгивать в памяти на нужную позицию, а не выполнять всё по порядку.
+That is, `zjmp` sets where the carriage should move to perform the next operation. This allows us to jump in memory to the desired position, and not to do everything in order.
 
-Если значение `carry` равно нулю, перемещение не выполняется.
+If the `carry` value is zero, no movement is performed.
 
-### Операция `ldi`
+### Operation `ldi`
 
-Код операции|Имя операции|Аргумент #1|Аргумент #2|Аргумент #3
+Transaction Code | Transaction Name | Argument # 1 | Argument # 2 | Argument # 3
 :-----:|:-----:|:-----:|:-----:|:-----:
-10|`ldi`|`T_REG` / `T_DIR` / `T_IND`|`T_REG` / `T_DIR`|`T_REG`
+10 | `ldi` |` T_REG` / `T_DIR` /` T_IND` | `T_REG` /` T_DIR` | `T_REG`
 
-**Описание**
+**Description**
 
-Данная операция записывает значение в регистр, который был ей передан как третий параметр. Значением, которая она записывает, являются 4 байта. Эти 4 байта она считывает по адресу, который формируется по следующему принципу: текущая позиция + `(<ЗНАЧЕНИЕ_ПЕРВОГО_АРГУМЕНТА> + <ЗНАЧЕНИЕ_ВТОРОГО_АРГУМЕНТА>) % IDX_MOD`.
+This operation writes the value to the register, which was passed to it as the third parameter. The value it writes is 4 bytes. She reads these 4 bytes at the address, which is formed according to the following principle: current position + `(<FIRST_ARGUE_VALUE> + <SECOND_ARGUMENT_VALUE>)% IDX_MOD`.
 
-Поскольку операция может принимать разные типы первого и второго аргументов, рассмотрим способ получения значения для каждого типа:
+Since the operation can take different types of the first and second arguments, consider the way to get the value for each type:
 
-* Аргумент #1 / Аргумент #2 — `T_REG`
+* Argument # 1 / Argument # 2 - `T_REG`
 
-Значение содержится в регистре, который был передан в качестве параметра.
+The value is contained in the register that was passed as a parameter.
 
-* Аргумент #1 / Аргумент #2 — `T_DIR`
+* Argument # 1 / Argument # 2 - `T_DIR`
 
-В данном случае у нас аргумент уже содержит свое значение.
+In this case, the argument already contains its meaning.
 
-* Аргумент #1 — `T_IND`
+* Argument # 1 - `T_IND`
 
-Чтобы получить значение этого аргумента, нужно считать 4 байта по адресу — текущая позиция + `<ПЕРВЫЙ_АРГУМЕНТ> % IDX_MOD`.
+To get the value of this argument, you need to read 4 bytes at the address - current position + `<FIRST_ARGMENT>% IDX_MOD`.
 
-### Операция `sti`
+### Operation `sti`
 
-Код операции|Имя операции|Аргумент #1|Аргумент #2|Аргумент #3
+Transaction Code | Transaction Name | Argument # 1 | Argument # 2 | Argument # 3
 :-----:|:-----:|:-----:|:-----:|:-----:	
-11|`sti`|`T_REG`|`T_REG` / `T_DIR` / `T_IND`|`T_REG` / `T_DIR`
+11 | `sti` |` T_REG` | `T_REG` /` T_DIR` / `T_IND` |` T_REG` / `T_DIR`
 
-**Описание**
+**Description**
 
-Эта операция записывает значение регистра, переданного в качестве первого параметра, по адресу — текущая позиция + `(<ЗНАЧЕНИЕ_ВТОРОГО_АРГУМЕНТА> + <ЗНАЧЕНИЕ_ТРЕТЕГО_АРГУМЕНТА>) % IDX_MOD`.
+This operation writes the value of the register passed as the first parameter to the address - current position + `(<SECOND_ARGMENT_VALUE> + <THIRD_ARGMENT_VALUE>)% IDX_MOD`.
 
-Как получить значение для каждого типа аргумента описано выше.
+How to get a value for each type of argument is described above.
 
-### Операция `fork`
+### operation `fork`
 
-Код операции|Имя операции|Аргумент #1|Аргумент #2|Аргумент #3
+Transaction Code | Transaction Name | Argument # 1 | Argument # 2 | Argument # 3
 :-----:|:-----:|:-----:|:-----:|:-----:
-12|`fork`|`T_DIR`|—|—
+12 | `fork` |` T_DIR` | - | -
 
-**Описание**
+**Description**
 
-Операция `fork` делает копию каретки. И эту копию размещает по адресу `<ПЕРВЫЙ_АРГУМЕНТ> % IDX_MOD`.
+The fork operation makes a copy of the carriage. And this copy is placed at the address `<FIRST_ARGUMENT>% IDX_MOD`.
 
-> **Какие данные копируются?**
+> ** What data is being copied? **
 >
-> * Значения всех регистров
+> * Values ​​of all registers
 >
-> * Значение `carry`
+> * The value of `carry`
 >
-> * Номер цикла, в котором в последний раз выполнялась операция `live`
+> * The number of the cycle in which the last operation `live`
 >
-> * И кое-что еще, но об этом позже.
+> * And something else, but more on that later.
 
-### Операция `lld`
+### Operation `lld`
 
-Код операции|Имя операции|Аргумент #1|Аргумент #2|Аргумент #3
+Transaction Code | Transaction Name | Argument # 1 | Argument # 2 | Argument # 3
 :-----:|:-----:|:-----:|:-----:|:-----:
-13|`lld`|`T_DIR` / `T_IND`|`T_REG`|—
+13 | `lld` |` T_DIR` / `T_IND` |` T_REG` | -
 
-**Описание**
+**Description**
 
-Данная операция ведет себя практически так же как и операция `ld`. То есть записывает значение, полученное из первого аргумента, в регистр, переданный как второй аргумент.
+This operation behaves in much the same way as the `ld` operation. That is, it writes the value obtained from the first argument to the register passed as the second argument.
 
-Единственное различие между этими двумя операциями состоит в применении усечения по модулю.
+The only difference between the two operations is the use of modulus truncation.
 
-Если первый аргумент имеет тип `T_IND`, то в этой операции мы будем считывать 4 байта значения по адресу — текущая позиция + `<ПЕРВЫЙ_АРГУМЕНТ>`. **Не применяя усечение по модулю**.
+If the first argument is of type `T_IND`, then in this operation we will read 4 bytes of the value at the address - current position +` <FIRST_ARGMENT> `. ** Without applying truncation modulo **.
 
-> **Проблемы оригинальной виртуальной машины**
+> ** Problems of the original virtual machine **
 >
-> Оригинальная виртуальная машина `corewar`, к сожалению, работает неправильно. И считывает 2 байта, а не 4. Возможно подобный баг объясняется теми же строками, что и проблемы в предоставленных файлах:
+> The original `corewar` virtual machine, unfortunately, does not work correctly. And it reads 2 bytes, not 4. Perhaps a similar bug is explained by the same lines as the problems in the provided files:
 >
-> > ... we might have mistaken a bottle of water for a bottle of vodka.
+quoted1>> ... we might have mistaken a bottle of water for a bottle of vodka.
 
-Для аргумента типа `T_DIR` ничего не меняется.
+For an argument of type `T_DIR` nothing changes.
 
-### Операция `lldi`
+### Operation `lldi`
 
-Код операции|Имя операции|Аргумент #1|Аргумент #2|Аргумент #3
+Transaction Code | Transaction Name | Argument # 1 | Argument # 2 | Argument # 3
 :-----:|:-----:|:-----:|:-----:|:-----:
-14|`lldi`|`T_REG` / `T_DIR` / `T_IND`|`T_REG` / `T_DIR`|`T_REG`
+14 | `lldi` |` T_REG` / `T_DIR` /` T_IND` | `T_REG` /` T_DIR` | `T_REG`
 
-**Описание**
+**Description**
 
-По своей сути данная операция аналогична операции `ldi`.
+At its core, this operation is similar to the `ldi` operation.
 
-Она записывает значение в регистр, который был передан ей как третий параметр. Значением, которая эта операция записывает, являются считанные 4 байта.
+She writes the value to the register, which was passed to her as the third parameter. The value that this operation writes is 4 bytes read.
 
-Они считываются по адресу, который формируется по следующему принципу: текущая позиция + `(<ЗНАЧЕНИЕ_ПЕРВОГО_АРГУМЕНТА> + <ЗНАЧЕНИЕ_ВТОРОГО_АРГУМЕНТА>)`.
+They are read at the address, which is formed according to the following principle: current position + `(<VALUE_FIRST_argument> + <VALUE_THE SECOND_argument>)`.
 
-В отличие от операции `ldi` в этом случае при формировании адреса не нужно делать усечение по модулю `IDX_MOD`.
+Unlike the `ldi` operation, in this case, when forming the address, it is not necessary to truncate modulo` IDX_MOD`.
 
-> **Для аргументов типа `T_IND` все остается по старому**
+> ** For arguments like `T_IND` everything remains as before **
 >
-> Если в качестве первого или второго аргумента мы получаем аргумент типа `T_IND`, то все так же считываем 4 байта значения по адресу — текущая позиция + `<АРГУМЕНТ> % IDX_MOD`. Здесь усечение по модулю сохраняется.
+> If we get an argument of type `T_IND` as the first or second argument, then we still read 4 bytes of the value at the address - current position +` <ARGUMENT>% IDX_MOD`. Here truncation modulo is preserved.
 
-### Операция `lfork`
+### Operation `lfork`
 
-Код операции|Имя операции|Аргумент #1|Аргумент #2|Аргумент #3
+Transaction Code | Transaction Name | Argument # 1 | Argument # 2 | Argument # 3
 :-----:|:-----:|:-----:|:-----:|:-----:
-15|`lfork`|`T_DIR`|—|—
+15 | `lfork` |` T_DIR` | - | -
 
-**Описание**
+**Description**
 
-По своей сути эта операция аналогична операции `fork`.
+At its core, this operation is similar to the `fork` operation.
 
-За исключением того факта, что новая каретка в этом случае создается по адресу — текущая позиция + `<ПЕРВЫЙ_АРГУМЕНТ>`. В операции `lfork` усечение по модулю делать не нужно.
+Except for the fact that a new carriage in this case is created at the address - current position + `<FIRST_ARGUMENT>`. In the `lfork` operation, modulo truncation is not necessary.
 
-### Операция `aff`
+### Operation `aff`
 
-Код операции|Имя операции|Аргумент #1|Аргумент #2|Аргумент #3
+Transaction Code | Transaction Name | Argument # 1 | Argument # 2 | Argument # 3
 :-----:|:-----:|:-----:|:-----:|:-----:
-16|`aff`|`T_REG`|—|—
+16 | `aff` |` T_REG` | - | -
 
-**Описание**
+**Description**
 
-Эта операция берет значение из регистра, который был передан в качестве единственного аргумента. Приводит его к типу `char`. И выводит на экран как ASCII-символ.
+This operation takes a value from a register that was passed as a single argument. Converts it to type `char`. And displays as an ASCII character.
 
-> В тексте задания работа операции aff описывается следующими строками:
+> In the task text, the operation of the aff operation is described by the following lines:
 >
-> > **aff**: The opcode is `10` in the hexadecimal. There is an argument’s coding byte, even if it’s a bit silly because there is only 1 argument that is a registry, which is a registry, and its content is interpreted by the character’s ASCII value to display on the standard output. The code is modulo `256`.
+>> ** aff **: The opcode is `10` in the hexadecimal. There is an argument’s coding byte, even if it’s a bit silly because there is only 1 argument that is a registry, which is a registry, and its content is interpreted by the character’s ASCII value to display on the standard output. The code is modulo `256`.
 >
-> Но на самом деле выполнять дополнительное усечение по модулю `256` нет необходимости.
+> But in fact, there is no need to perform additional truncation modulo `256`.
 >
-> Ведь результат работы этих двух расчетов будет идентичен:
+> After all, the result of these two calculations will be identical:
 >
-> ```
-> (char)(value % 256)
-> ```
+> ````
+> (char) (value% 256)
+> ````
 >
-> ```
-> (char)(value)
-> ```
+> ````
+> (char) (value)
+> ````
 
-> **Режим отображения вывода `aff` в оригинальном `corewar`**
+> ** Display mode of `aff` output in the original` corewar` **
 >
-> В оригинальной виртуальной машине `corewar` по умолчанию режим отображения вывода операции `aff` выключен. Чтобы его включить нужно воспользоваться флагом `-a`.
+> In the original `corewar` virtual machine, the display mode of the output of the` aff` operation is off by default. To enable it, use the `-a` flag.
 
-### Обновленная таблица операций
+### Updated operation table
 
-Код|Имя|Аргумент #1|Аргумент #2|Аргумент #3|Изменяет `carry`|Описание
+Code | Name | Argument # 1 | Argument # 2 | Argument # 3 | Modifies `carry` | Description
 :-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:
-1|`live`|`T_DIR`|—|—|Нет|alive
+1 | `live` |` T_DIR` | - | - | No | alive
 2|`ld`|`T_DIR` / `T_IND`|`T_REG`|—|Да|load
 3|`st`|`T_REG`|`T_REG` / `T_IND`|—|Нет|store
 4|`add`|`T_REG`|`T_REG`|`T_REG`|Да|addition
@@ -752,19 +752,19 @@ Her tasks:
 15|`lfork`|`T_DIR`|—|—|Нет|long fork
 16|`aff`|`T_REG`|—|—|Нет|aff
 
-### Циклы до исполнения
+### Loops until execution
 
-Но это еще не всё, что необходимо знать об операциях.
+But that's not all you need to know about operations.
 
-Есть еще один важный параметр — циклы до исполнения.
+There is another important parameter - loops before execution.
 
-Это количество циклов, которое каретка должна подождать перед тем, как начать выполнять операцию.
+This is the number of cycles that the carriage must wait before starting an operation.
 
-Примером, оказавшись на операции `fork` следующие 800 циклов она проведет в ожидании. А для операции `ld` ожидание составит всего 5 циклов.
+As an example, being on the `fork` operation, she will wait for the next 800 cycles. And for operation `ld`, the wait is only 5 cycles.
 
-Данный параметр был введен для создания игровой механики, в которой самые эффективные и полезные функции имеют наибольшую стоимость.
+This parameter was introduced to create game mechanics in which the most effective and useful functions have the highest cost.
 
-Код|Имя|Циклы до исполнения
+Code | Name | Loops Before Execution
 :-----:|:-----:|:-----:
 1|`live`|10
 2|`ld`|5
@@ -783,4 +783,4 @@ Her tasks:
 15|`lfork`|1000
 16|`aff`|2
 
-[Полную таблицу операций](https://docs.google.com/spreadsheets/d/1xalyQbjJz6bk3hyRuvQ8e4E3J3_eAX5hrqwyp1IRrmw/edit#gid=0) можно просмотреть на сервисе Google Sheets.
+[Complete operations table] (https://docs.google.com/spreadsheets/d/1xalyQbjJz6bk3hyRuvQ8e4E3J3_eAX5hrqwyp1IRrmw/edit#gid=0) can be viewed on the Google Sheets service.
