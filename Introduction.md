@@ -42,9 +42,9 @@ live:
         zjmp%: loop
 ````
 
-In this project, we have no goal to create the most powerful and invincible champion. This is a task for a completely different project called ** “Corewar Championship” **.
+In this project, we have no goal to create the most powerful and invincible champion. This is a task for a completely different project called **«Corewar Championship»**.
 
-In ** “Corewar” ** we create our champion only to demonstrate understanding of the topic and the ability to write code in assembly language. And not so that he could defeat someone.
+In **«Corewar»** we create our champion only to demonstrate understanding of the topic and the ability to write code in assembly language. And not so that he could defeat someone.
 
 Our task is to write the code without errors so that the asm program can turn it into bytecode, which the virtual machine would then execute.
 
@@ -56,7 +56,7 @@ The objective of this section is to create a program that will translate the cha
 
 > From Elvish this task can be interpreted as "translate commands from a language understandable to humans (assembler) into a language that is understandable to a virtual machine (byte code)."
 
-> ** Translation of the program ** - the conversion of a program presented in one of the programming languages ​​into a program in another language. The translator usually also performs error diagnostics, generates identifier dictionaries, issues program text for printing, etc.
+> **Translation of the program** - the conversion of a program presented in one of the programming languages ​​into a program in another language. The translator usually also performs error diagnostics, generates identifier dictionaries, issues program text for printing, etc.
 
 Source: [Translator - Wikipedia] (https://ru.wikipedia.org/wiki/Translator)
 
