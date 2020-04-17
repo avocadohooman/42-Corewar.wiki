@@ -1,12 +1,12 @@
-Before starting the translation of code written in assembly language into bytecode, the translator program performs the so-called ** lexical analysis ** of the source code.
+Prior to the translation of code written in assembly language into bytecode, the translator program performs the so-called **lexical analysis** of the source code.
 
-> In computer science, lexical analysis (“tokenization”, from the English tokenizing) is the process of analytically parsing an input sequence of characters into recognized groups-tokens, in order to obtain identified sequences called “tokens” (like grouping letters in words).
+> In computer science, lexical analysis (tokenising) is the process of converting a sequence of characters (such as in a computer program or web page) into a sequence of tokens.
 
-Source: [Lexical Analysis - Wikipedia] (https://ru.wikipedia.org/wiki/Lexic_analysis)
+Source: [Lexical Analysis - Wikipedia](https://en.wikipedia.org/wiki/Lexical_analysis)
 
-This process consists in parsing the champion’s code into separate components, each of which will be assigned to one of the types.
+This process consists of parsing the champion’s code into separate components, where each will be assigned to one of the types.
 
-For example, the following line after the lexical analysis turned into ...:
+For example, the following line after the lexical analysis turns into ...:
 
 ````
 loop: sti r1,%: live,% 1
@@ -28,7 +28,7 @@ It is possible to study in detail how the provided translator program identifies
 
 # Features
 
-It is thanks to these reports and the "method of scientific enumeration" that you can find out the following:
+Thanks to these error reports and the "method of scientific brute-force search" that you can find out the following:
 
 ## Order of commands
 
@@ -41,7 +41,7 @@ Commands for setting the name and comment can be interchanged:
 
 ## Line
 
-A `STRING` type token includes everything from the opening to the closing quotation mark. And neither line breaks nor comment characters stop him on this path.
+A `STRING` type token includes everything from the opening to the closing quotation mark. And neither line breaks nor comment characters can stop it.
 
 Therefore, the example below is absolutely correct:
 
@@ -56,33 +56,33 @@ three "
 In cases where the translator can unambiguously separate the components from each other, whitespace between them can be omitted:
 
 ````
-live% 42
+live%42
 ````
 
 ````
-loop: sti r1,%: live,% 1
+loop:sti r1, %:live, %1
 ````
 
 ````
-.name "Batman"
-.comment "This city needs me"
+.name"Batman"
+.comment"This city needs me"
 ````
 
-But there are cases when you cannot do without at least one space or tab.
+But there are cases when you cannot go without at least one space or tab.
 
 ## ± 0
 
-Operation arguments may contain minus signs, but using the plus sign will cause an error. It cannot be in the number.
+Statement arguments may contain minus signs, but using the plus sign will cause an error. It cannot be in the number.
 
-But leading zeros may be present:
+However, leading zeros may be present:
 
 ````
-live% 0000042
+live %0000042
 ````
 
-## Registers
+## Registries
 
-For the provided `asm` program, the register is a string consisting of the character` r` and one or two digits.
+For the provided `asm` program, registry is a string consisting of the character` r` and one or two digits.
 
 Therefore, all of the following examples will be successfully translated into bytecode:
 
@@ -98,7 +98,7 @@ r01
 r99
 ````
 
-Particular attention should be paid to the last of them.
+Pay attention to the last one.
 
 The fact that its translation does not cause any errors indicates that `asm` does not know anything about the virtual machine configuration and the value of the` REG_NUMBER` constant.
 
@@ -134,7 +134,7 @@ In the generated `op.h` file, this constant is initialized with the following li
 # define CHAMP_MAX_SIZE (MEM_SIZE / 6)
 ````
 
-That is, in this case, the size of the champion’s executable code should not exceed 682 bytes.
+In this case, the size of the champion’s executable code should not exceed 682 bytes.
 
 With a minimal border, everything is a little more interesting.
 
@@ -156,10 +156,10 @@ loop:
 
 Perhaps the creators of the original `asm` wanted to ban the broadcast of the champion without executable code in this way. So that at least one operation in the file is still present.
 
-But in this case, they did not take into account some points and you can still create such a file.
+But in this case, they did not take into account everything and you can still create such a file.
 
-### How to live with it?
+### What to do with it?
 
-In your work, you can, as well as improve this protection, to guarantee the presence of at least one operation.
+In your work, you can improve this protection to guarantee the presence of at least one operation.
 
-So remove it completely, which looks like a more logical solution. After all, the original virtual machine works without problems with `.cor` files without executable code.
+You can also remove it completely, which looks like a more logical solution. After all, the original virtual machine works without problems with `.cor` files without executable code.

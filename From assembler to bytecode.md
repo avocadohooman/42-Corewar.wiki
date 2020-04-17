@@ -1,8 +1,8 @@
 # File structure
 
-To understand what rules the process of translating assembly code into bytecode follows, you need to consider the file structure with the extension `.cor`.
+To understand the rules of translating assembly code into bytecode, you need to consider the file structure with the extension `.cor`.
 
-To do this, we broadcast this champion using the `asm` program provided by the task:
+To do this, we will translate this champion using the `asm` program provided by the task:
 
 ````
 .name "Batman"
@@ -18,23 +18,23 @@ live:
 
 The resulting file will have the following structure:
 
-! [Bytecode file structure] (https://github.com/VBrazhnik/Corewar/blob/master/wiki_resources/bytecode.svg)
+! [Bytecode file structure](https://github.com/VBrazhnik/Corewar/blob/master/wiki_resources/bytecode.svg)
 
 ## Magic header
 
 The first 4 bytes in the file are the “magic number”.
 
-It is defined using the constant `COREWAR_EXEC_MAGIC`, whose value in the example file` op.h` is equal to `0xea83f3`.
+It is defined using the constant `COREWAR_EXEC_MAGIC`, with the value in the example file` op.h` being equal to `0xea83f3`.
 
 ### What is a magic header and why is it needed?
 
 Magic header is such a special number, the task of which is to report that the given file is binary.
 
-If there is no such “message” in the file, it can be interpreted as text.
+If there is no such "message" in the file, it can be interpreted as a text file.
 
 ## Champion name
 
-The next 128 bytes in the file takes the champion name. Why 128? This is the value of the constant `PROG_NAME_LENGTH`, which determines the maximum length of a string with a name.
+The next 128 bytes in the file take the champions name. Why 128? This is the value of the constant `PROG_NAME_LENGTH`, which determines the maximum length of a string with a name.
 
 The name of our champion is much shorter. But in the bytecode, it still takes up all 128 bytes.
 
@@ -46,7 +46,7 @@ The symbol | `B` |` a` | `t` |` m` | `a` |` n`
 :-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:
 ** ASCII code ** | `0x42` |` 0x61` | `0x74` |` 0x6d` | `0x61` |` 0x6e`
 
-And instead of the missing characters, we write zero bytes.
+Instead of the missing characters, we write zero bytes.
 
 ## NULL
 
@@ -56,7 +56,7 @@ They do not carry any information load. Their task is simply to be in the right 
 
 ## Champion exec code size
 
-These 4 bytes contain quite important information - the size of the champion's executable code in bytes.
+These 4 bytes contain important information - the size of the champion's executable code in bytes.
 
 As we recall, the virtual machine must make sure that the size of the source code does not exceed the limit specified in the constant `CHAMP_MAX_SIZE`. In the provided `op.h` file, it is equal to` 682`.
 
@@ -64,7 +64,7 @@ As we recall, the virtual machine must make sure that the size of the source cod
 
 The next 2048 bytes are occupied by the champion comment. And at its core, this part is completely analogous to the Champion name part.
 
-True except that now the limit on the maximum length is set by the constant `COMMENT_LENGTH`.
+In the exception of how the limit on the maximum length is set by the constant `COMMENT_LENGTH`.
 
 ## NULL
 
@@ -76,20 +76,20 @@ The last part of the file is the champion's executable code.
 
 Unlike a name or comment, it is not padded with null bytes.
 
-# Coding operations
+# Encoding statements
 
-In order to understand how operation coding works, we need two tables.
+In order to understand how statement coding works, we need two tables.
 
-## Operation table
+## Statement table
 
-First of all, we need an updated table of operations with the columns "Argument Type Code" and "Size of T_DIR".
+First of all, we need an updated table of statements with the columns "Argument Type Code" and "Size of T_DIR".
 
 Code | Name | Argument # 1 | Argument # 2 | Argument # 3 | Argument Type Code | Size `T_DIR`
 :-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|
 0x01 | `live` |` T_DIR` | - | - | No | 4
 0x02 | `ld` |` T_DIR` / `T_IND` |` T_REG` | - | Yes | 4
-0x03 | `st` |` T_REG` | `T_REG` /` T_IND` | - | There is | 4
-0x04 | `add` |` T_REG` | `T_REG` |` T_REG` | There is | 4
+0x03 | `st` |` T_REG` | `T_REG` /` T_IND` | - | Yes | 4
+0x04 | `add` |` T_REG` | `T_REG` |` T_REG` | Yes | 4
 0x05 | `sub` |` T_REG` | `T_REG` |` T_REG` | Yes | 4
 0x06 | `and` |` T_REG` / `T_DIR` /` T_IND` | `T_REG` /` T_DIR` / `T_IND` |` T_REG` | Yes | 4
 0x07 | `or` |` T_REG` / `T_DIR` /` T_IND` | `T_REG` /` T_DIR` / `T_IND` |` T_REG` | Yes | 4
@@ -103,13 +103,13 @@ Code | Name | Argument # 1 | Argument # 2 | Argument # 3 | Argument Type Code | 
 0x0f | `lfork` |` T_DIR` | - | - | No | 2
 0x10 | `aff` |` T_REG` | - | - | Yes | 4
 
-> ** Why do we need a `Size T_DIR` for operations that do not accept arguments of this type? **
+> **Why do we need a `Size T_DIR` for statements that do not accept arguments of this type?**
 >
 > At this stage, this is really useless information. But they will be needed while the virtual machine is running.
 >
-> What will be discussed in the [relevant section] (Virtual Machine).
+> What will be discussed in the [relevant section](Virtual machine).
 
-[Complete operations table] (https://docs.google.com/spreadsheets/d/1xalyQbjJz6bk3hyRuvQ8e4E3J3_eAX5hrqwyp1IRrmw/edit#gid=0) can be viewed on the Google Sheets service.
+[Complete statements table](https://docs.google.com/spreadsheets/d/1xalyQbjJz6bk3hyRuvQ8e4E3J3_eAX5hrqwyp1IRrmw/edit#gid=0) can be viewed on the Google Sheets service.
 
 ## Argument table
 
@@ -121,17 +121,17 @@ Type | Sign | Code | Size
 `T_DIR` |`% `|` 10` | Size `T_DIR`
 `T_IND` | - |` 11` | 2 bytes
 
-[Complete argument table] (https://docs.google.com/spreadsheets/d/1xalyQbjJz6bk3hyRuvQ8e4E3J3_eAX5hrqwyp1IRrmw/edit#gid=343309901) can be viewed on the Google Sheets service.
+[Complete argument table](https://docs.google.com/spreadsheets/d/1xalyQbjJz6bk3hyRuvQ8e4E3J3_eAX5hrqwyp1IRrmw/edit#gid=343309901) can be viewed on the Google Sheets service.
 
-> ** About registers and its sizes **
+> **About registrys and its sizes**
 >
-> It is important to distinguish between two size characteristics regarding registers.
+> It is important to distinguish two size characteristics of the registrys.
 >
-> The name of the register (`r1`,` r2` ...) in the bytecode is 1 byte. But the register itself contains 4 bytes, as indicated in the `REG_SIZE` constant.
+> The name of the registry (`r1`,` r2` ...) in the bytecode is 1 byte. But the registry itself contains 4 bytes, as indicated in the `REG_SIZE` constant.
 
-> ** About the size of arguments of type `T_DIR` **
+> **About the size of arguments of type `T_DIR`**
 >
-> As you can see in the operation table, the size of arguments of type `T_DIR` is not fixed and depends on the operation. But in the file `op.h` there is a preprocessor constant, which says that the size of` T_DIR` is equal to the size of the register - 4 bytes:
+> As you can see in the statements table, the size of arguments of type `T_DIR` is not fixed and depends on the statement. But in the file `op.h` there is a preprocessor constant, which says that the size of` T_DIR` is equal to the size of the registry - 4 bytes:
 >
 > ````
 > # define IND_SIZE 2
@@ -139,71 +139,71 @@ Type | Sign | Code | Size
 > # define DIR_SIZE REG_SIZE
 > ````
 >
-> In connection with this, the question arises, “Where is the logic here?”.
+> Where is the logic here?.
 >
-> There is logic here, but rather ghostly.
+> There is logic here, but it is rather vague.
 >
-> As we have already said, to write a number of type `T_DIR` into the register and to unload this number into memory, the sizes of the registers and arguments of type` T_DIR` must match.
+> As we have already said, to write a number of type `T_DIR` into the registry and to unload this number into memory, the sizes of the registrys and arguments of type` T_DIR` must match.
 >
-> With this statement, everything is fine. It is correct. If you look at the operations that load the value into the register, for them the size of `T_DIR` is equal to` 4`.
+> With this statement, everything is fine. It is correct. If you look at the statements that load the value into the registry, for them the size of `T_DIR` is equal to` 4`.
 >
-> Also the size of `T_DIR` is equal to` 4` for the operation of `live`.
+> Also the size of `T_DIR` is equal to` 4` for the statement of `live`.
 >
-> As for operations for which the size of `T_DIR` is equal to` 2`, then in these cases an argument of this type takes part only in the formation of the address. And for such a task, 4 bytes are redundant. After all, the amount of memory is only 4096 bytes, as indicated in the constant `MEM_SIZE`. And any address number that exceeds this limit will be truncated modulo `MEM_SIZE`, if it has not already been done using` IDX_MOD`.
+> As for statements for which the size of `T_DIR` is equal to` 2`, then in these cases an argument of this type takes part only in the formation of the address. And for such a task, 4 bytes are redundant. After all, the amount of memory is only 4096 bytes, as indicated in the constant `MEM_SIZE`. And any address number that exceeds this limit will be truncated by modulo `MEM_SIZE`, if it has not already been done using` IDX_MOD`.
 >
 > In this situation, an argument of type `T_DIR` plays the role of a relative address. That is, an argument of type `T_IND`. And so its size is equal to `IND_SIZE` (2 bytes).
 
-## Coding Algorithm
+## Encoding Algorithm
 
-Each operation presented in bytecode has the following structure:
+Each statement presented in bytecode has the following structure:
 
-1. The operation code is 1 byte
-2. The code of the types of arguments (Not necessary for all operations) - 1 byte
+1. The statement code is 1 byte
+2. The code of the types of arguments (Not necessary for all statements) - 1 byte
 3. Arguments
 
-> ** Argument Type Code **
+> **Argument Type Code**
 >
-> As indicated above in the structure of the encoded operation, the second component may be missing - the argument type code.
+> As indicated above in the structure of the encoded statement, the second component may be missing - the argument type code.
 >
-> Its availability depends on the specific operation. If it takes only one argument and its type is uniquely defined as `T_DIR`, then the code with information about the types of arguments is not needed. For all other operations, this component is required.
+> Its availability depends on the specific statement. If it takes only one argument and its type is uniquely defined as `T_DIR`, then the code with information about the types of arguments is not needed. For all other statements, this component is required.
 >
-> You can check whether this code is needed for a specific operation in the "Type of Arguments Code" column of the operation table.
+> You can check whether this code is needed for a specific statement in the "Type of Arguments Code" column of the statement table.
 
 Let's look at how we code executable code instructions:
 
 ````
 loop:
-        sti r1,%: live,% 1
+        sti r1, %:live, %1
 live:
-        live% 0
-        ld% 0, r2
-        zjmp%: loop
+        live %0
+        ld %0, r2
+        zjmp %:loop
 ````
 
-### Instruction # 1
+### Instruction #1
 
-The first instruction to broadcast is:
+The first instruction to translate is:
 
 ````
 loop:
-        sti r1,%: live,% 1
+        sti r1, %:live, %1
 ````
 
 First, set the dimensions of each component.
 
-Operation Code | Argument Type Code | Argument # 1 | Argument # 2 | Argument # 3
+Statement Code | Argument Type Code | Argument # 1 | Argument # 2 | Argument # 3
 :-----:|:-----:|:-----:|:-----:|:-----:
 1 byte | 1 byte | 1 byte | 2 bytes | 2 bytes
 
-Now let's look at how we learn the bytecode of each part of the instruction.
+Now let's look at how we get the bytecode of each part of the instruction.
 
-**Operation code**
+**Statement code**
 
-The code for each operation is listed in the operation table. For `sti`, it is equal to` 0x0b`.
+The code for each statement is listed in the statement table. For `sti`, it is equal to` 0x0b`.
 
 ** Argument Type Code **
 
-In order to generate this code, you need to represent 1 byte ** in the binary system **. The first two bits on the left will be occupied by code like argument # 1. The next two will go to code like the second argument. And so on. The last fourth pair will always be equal to `00`.
+In order to generate this code, you need to represent 1 byte **in the binary system**. The first two bits on the left will be occupied by code like argument # 1. The next two will go to code like the second argument. And so on. The last fourth pair will always be equal to `00`.
 
 Codes for each type are listed in the argument table.
 
@@ -212,11 +212,11 @@ Argument # 1 | Argument # 2 | Argument # 3 | - | Result Code
 `T_REG` |` T_DIR` | `T_DIR` | - | -
 `01` |` 10` | `10` |` 00` | `0x68`
 
-** Argument of type `T_REG` **
+**Argument of type `T_REG`**
 
-In this case, the register number is translated into the hexadecimal code. For register `r1` it is` 0x01`.
+In this case, the registry number is translated into the hexadecimal code. For registry `r1` it is` 0x01`.
 
-** Tag argument of type `T_DIR` **
+**Argument-label of type `T_DIR`**
 
 As we already know, the label should turn into a number that contains the relative address in bytes.
 
@@ -224,42 +224,42 @@ Since the label `live` indicates the next instruction, and the size in bytes of 
 
 The resulting address number should be placed on 2 bytes - `0x0007`.
 
-** Number argument of type `T_DIR` **
+**Argument-number of type `T_DIR`**
 
-In this case, it’s still easier. You just need to write down the number obtained in the decimal system, in the form of a hexadecimal bytecode - `0x0001`.
+It's easier in this case. You just need to write down the number obtained in the decimal system, in the form of a hexadecimal bytecode - `0x0001`.
 
 The final bytecode of the instruction is `0b 68 01 0007 0001`.
 
-### Instruction # 2
+### Instruction #2
 
 For the following instructions, everything is similar:
 
 ````
 live:
-        live% 0
+        live %0
 ````
 
-The only significant change is that the argument type code is not needed for this operation:
+The only significant change is that the argument type code is not needed for this statement:
 
-Operation Code | Argument # 1
+Statement Code | Argument # 1
 :-----:|:-----:
 1 byte | 4 bytes
 
 The final bytecode for the second instruction is `01 00000000`.
 
-### Instruction # 3
+### Instruction #3
 
 The third instruction:
 
 ````
-        ld% 0, r2
+        ld %0, r2
 ````
 
-Operation Code | Argument Type Code | Argument # 1 | Argument # 2
+Statement Code | Argument Type Code | Argument # 1 | Argument # 2
 :-----:|:-----:|:-----:|:-----:
 1 byte | 1 byte | 4 bytes | 1 byte
 
-There are also no surprises here - `02 90 00000000 02`.
+There are no surprises here - `02 90 00000000 02`.
 
 ### Instruction # 4
 
@@ -267,17 +267,17 @@ There are also no surprises here - `02 90 00000000 02`.
         zjmp%: loop
 ````
 
-The operation code `zjmp` is` 0x09`.
+The statement code `zjmp` is` 0x09`.
 
-The argument type code is not needed for this operation.
+The argument type code is not needed for this statement.
 
-Operation Code | Argument # 1
+Statement Code | Argument # 1
 : -----: |: -----:
 1 byte | 2 bytes
 
 The label `loop` points to 19 bytes back. But how do we represent the number `-19` in the hexadecimal system?
 
-To do this, write the number `19` ** in the binary system ** in direct code:
+To do this, write the number `19` **in the binary system** in direct code:
 
 ````
 0000 0000 0001 0011
@@ -297,7 +297,7 @@ That is, change the unit to zero, and vice versa:
 1111 1111 1110 1100
 ````
 
-2. Add unit to number
+2. Add one to the number
 
 ````
 1111 1111 1110 1101
